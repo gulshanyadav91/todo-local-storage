@@ -39,11 +39,24 @@ function App() {
 
   },[todos])
 
+
+
+
+
+  const [blackTheme,setBlackTheme] = useState(true);
+  const toggleTheme = ()=>{
+    console.log("Clicked toggleTheme")
+    setBlackTheme(!blackTheme);
+  }
+// bg-[#172842] 
+
+  //  shadow-[0_0_25px_rgba(59,130,246,0.7)]
+
   return (
-    <TodoProvider value={{todos,addTodo,updateTodo,deleteTodo,toggleComplete}}>
-      <div className="bg-[#172842] min-h-screen py-8">
-                <div className="w-full max-w-2xl mx-auto shadow-md rounded-lg px-4 py-3 text-white">
-                    <h1 className="text-2xl font-bold text-center mb-8 mt-2">Manage Your Todos</h1>
+    <TodoProvider value={{todos,addTodo,updateTodo,deleteTodo,toggleComplete,toggleTheme,blackTheme}}>
+      <div className={` ${blackTheme?" bg-black text-white" : "bg-white text-black" }  min-h-screen py-8`}>
+                <div className={` w-full max-w-2xl mx-auto shadow-lg shadow-blue-500/50 rounded-lg px-4 py-3 ${blackTheme?"text-white":"text-black"} `}>
+                    <h1 className="text-3xl  duration-200 hover:shadow-green-400/30 pb-5 rounded-xl text-center mb-6 mt-4 shadow-lg shadow-red-500/50 ">Manage Your Todos</h1>
                     <div className="mb-4">
                         {/* Todo form goes here */} 
                         <TodoForm/>

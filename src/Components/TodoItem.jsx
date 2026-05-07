@@ -1,4 +1,4 @@
-import React, { use, useState } from "react";
+import React, { use, useEffect, useState } from "react";
 import { useTodo } from "../Context";
 function TodoItem({ todo }) {
     
@@ -15,10 +15,25 @@ function TodoItem({ todo }) {
         toggleComplete(todo.id)
     }
 
+
+    const [color,setColor] = useState("bg-gray-500");
+    const changeColor=()=>{
+        const colors = ["bg-red-500","bg-blue-500","bg-orange-500","bg-green-500"];
+
+        const randomColor = colors[Math.floor(Math.random()* colors.length)];
+        setColor(randomColor);
+    }
+
+    useEffect(()=>{
+        const intervals = setInterval(changeColor,1000);
+        return ()=> clearInterval(intervals);
+    },[]);
+
     return (
         <div
             className={`flex border border-black/10 rounded-lg px-3 py-1.5 gap-x-3 shadow-sm shadow-white/50 duration-300  text-black ${
-                todo.completed ? "bg-[#c6e9a7]" : "bg-[#ccbed7]"
+                todo.completed ? "bg-[#53807d]" : "bg-[#ccbed7]"
+                // todo.completed ? "bg-[#53807d]" :  {color}
             }`}
         >
             <input
